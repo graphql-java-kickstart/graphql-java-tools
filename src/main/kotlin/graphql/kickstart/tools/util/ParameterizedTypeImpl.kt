@@ -16,9 +16,7 @@ class ParameterizedTypeImpl(
 
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
-        if (javaClass != other?.javaClass) return false
-
-        other as ParameterizedTypeImpl
+        if (other !is ParameterizedType) return false
 
         if (rawType != other.rawType) return false
         if (ownerType != other.ownerType) return false
@@ -28,10 +26,7 @@ class ParameterizedTypeImpl(
     }
 
     override fun hashCode(): Int {
-        var result = rawType.hashCode()
-        result = 31 * result + (ownerType?.hashCode() ?: 0)
-        result = 31 * result + actualTypeArguments.contentHashCode()
-        return result
+        return actualTypeArguments.contentHashCode() xor (ownerType?.hashCode() ?: 0) xor rawType.hashCode()
     }
 
     override fun toString(): String = buildString {
